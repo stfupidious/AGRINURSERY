@@ -1,0 +1,96 @@
+{
+  "model_version": "agrinursery-germinated-count-rf-v1-reconstructed",
+  "trained_at_utc": "2026-12-10T10:03:46+00:00",
+  "artifact": "random_forest_germinated_count.joblib",
+  "artifact_sha256": "331936c75e707cf9d72ab465b49ca59abfc1515d4787722ba0bce8fa6abda8be",
+  "source_file": "agrinursery-observations.10.csv",
+  "source_sha256": "2a81673224ff9a0ff89dd7e3a5b209bb26f306a23b1bf2a6b252745ef6570f2e",
+  "training_rows": 800,
+  "rows_per_crop": {
+    "Eggplant": 200,
+    "Lettuce": 200,
+    "Petchay": 200,
+    "Tomato": 200
+  },
+  "batch_groups": 4,
+  "batches_per_crop": {
+    "Eggplant": 1,
+    "Lettuce": 1,
+    "Petchay": 1,
+    "Tomato": 1
+  },
+  "feature_columns": [
+    "elapsed_days_from_dates",
+    "temperature",
+    "air_humidity",
+    "soil_moisture",
+    "seed_type",
+    "variety"
+  ],
+  "numeric_features": [
+    "elapsed_days_from_dates",
+    "temperature",
+    "air_humidity",
+    "soil_moisture"
+  ],
+  "categorical_features": [
+    "seed_type",
+    "variety"
+  ],
+  "target": "germinated_count_target",
+  "target_meaning": "Supplied germinated_count_target; exactly matches seeds_germinated, with no zero-count records.",
+  "target_min": 1,
+  "target_max": 10,
+  "target_has_zero_examples": false,
+  "source_has_seeds_planted_denominator": false,
+  "metrics": {
+    "random_row_holdout": {
+      "mae_count": 1.1589332433630664,
+      "rmse_count": 1.4674701209035907,
+      "r2": 0.6340361455983348
+    },
+    "leave_one_batch_out": {
+      "folds": 4,
+      "grouping": "batch_id (one batch per crop in the supplied file)",
+      "mean_mae_count": 1.2444802419173777,
+      "mean_rmse_count": 1.5292133760451088,
+      "mean_r2": 0.612512029894949,
+      "per_batch": [
+        {
+          "mae_count": 1.2651653587025922,
+          "rmse_count": 1.5897572458750024,
+          "r2": 0.6068006564173141
+        },
+        {
+          "mae_count": 1.2322673989888697,
+          "rmse_count": 1.5002340179822937,
+          "r2": 0.6428080638759427
+        },
+        {
+          "mae_count": 1.2113754085230712,
+          "rmse_count": 1.4595548885413543,
+          "r2": 0.6031777675536538
+        },
+        {
+          "mae_count": 1.269112801454978,
+          "rmse_count": 1.5673073517817848,
+          "r2": 0.5972616317328855
+        }
+      ]
+    }
+  },
+  "training_data_provenance": "user_supplied_csv; source claim and measurement lineage not independently verified",
+  "production_eligible": false,
+  "real_world_validated": false,
+  "data_quality_warnings": [
+    "This archived artifact was reconstructed from the retained 800-row source CSV because the prior binary was overwritten during model update.",
+    "The file contains four batch IDs, one per crop; crop and batch effects are confounded.",
+    "The source has no seeds_planted denominator.",
+    "All count labels are positive (1-10); the count regressor has no zero-count examples.",
+    "79 rows have days_since_planting different from date-derived values; date-derived values are used.",
+    "The source label says REAL_SENSOR_AND_OBSERVATION_DATA, but provenance and label collection were not independently verified.",
+    "Metrics are exploratory; one batch per crop limits generalization."
+  ],
+  "scikit_learn_version": "1.9.1",
+  "denominator_note": "The source file has no seeds_planted field."
+}

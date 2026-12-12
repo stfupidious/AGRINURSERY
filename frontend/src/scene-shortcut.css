@@ -1,0 +1,14 @@
+.scene-loading {
+  display: flex;
+  min-height: 300px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--slate);
+  background: #f2f5f0;
+  font-size: 12px;
+}
+
+.scene-loading span { color: var(--brand-forest); font-size: 16px; }

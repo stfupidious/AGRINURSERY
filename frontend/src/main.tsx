@@ -1,0 +1,10 @@
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App'
+import './styles.css'
+import './scene-shortcut.css'
+import './table-controls.css'
+import './theme.css'
+import './prediction.css'
+import './hierarchy.css'
+ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>)

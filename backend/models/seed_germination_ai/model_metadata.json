@@ -1,0 +1,81 @@
+{
+  "model_package": "AgriNursery Seed Germination AI",
+  "model_version": "1.0.0",
+  "trained_at_utc": "2026-12-09T16:01:52.078214+00:00",
+  "source_file": "agrinursery-observations.csv",
+  "training_rows": 800,
+  "batch_groups": 4,
+  "batches_per_crop": {
+    "Eggplant": 1,
+    "Lettuce": 1,
+    "Petchay": 1,
+    "Tomato": 1
+  },
+  "feature_columns": [
+    "elapsed_days_from_dates",
+    "temperature",
+    "air_humidity",
+    "soil_moisture",
+    "seed_type",
+    "variety"
+  ],
+  "numeric_features": [
+    "elapsed_days_from_dates",
+    "temperature",
+    "air_humidity",
+    "soil_moisture"
+  ],
+  "categorical_features": [
+    "seed_type",
+    "variety"
+  ],
+  "numeric_training_ranges": {
+    "elapsed_days_from_dates": {
+      "min": 1.0,
+      "max": 123.0,
+      "median": 6.0
+    },
+    "temperature": {
+      "min": 18.0,
+      "max": 53.0,
+      "median": 34.0
+    },
+    "air_humidity": {
+      "min": 19.0,
+      "max": 52.0,
+      "median": 34.0
+    },
+    "soil_moisture": {
+      "min": 78.0,
+      "max": 91.0,
+      "median": 83.0
+    }
+  },
+  "regression": {
+    "artifact": "random_forest_days_to_germination.joblib",
+    "target": "days_to_germination",
+    "meaning": "Recorded calendar days between planting date and recorded germination date."
+  },
+  "classification": {
+    "artifact": "random_forest_germination_status.joblib",
+    "target": "germinated_by_observation",
+    "positive_class": 1,
+    "meaning": "Whether the recorded germination date is on or before the observation date."
+  },
+  "environment_sensor_units": {
+    "temperature": "unspecified in source CSV",
+    "air_humidity": "unspecified in source CSV",
+    "soil_moisture": "unspecified sensor scale; calibration not supplied"
+  },
+  "scikit_learn_version": "1.8.0",
+  "joblib_version": "1.5.3",
+  "limitations": [
+    "This package estimates germination timing/status; it does not predict physical seedling growth because no measured height, leaf count, stem diameter, or biomass target is present.",
+    "There are only four batch IDs, one batch per crop; batch and crop effects are confounded.",
+    "79 records disagree between days_since_planting and date-derived elapsed days; date-derived elapsed days are used.",
+    "The classifier target is derived directly from observation_date >= germination_date and is not independent biological verification.",
+    "79 rows have more than 14 days between planting and recorded germination; inspect source dates and outliers before using regression predictions.",
+    "The sensor units, location, and soil-moisture calibration are not specified. Model inputs must be provided on the same numeric scale as the CSV.",
+    "Model outputs are decision support only, not an automated irrigation or environmental control command."
+  ]
+}

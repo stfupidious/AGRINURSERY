@@ -1,0 +1,157 @@
+{
+  "model_version": "agrinursery-germination-status-rf-v2-updated-batches",
+  "trained_at_utc": "2026-12-10T09:58:22+00:00",
+  "artifact": "random_forest_germination_status_updated_batches.joblib",
+  "artifact_sha256": "d289392bf86109132479161d39ab59fa7c58d350b97c4125c353c171a264f090",
+  "source_file": "agrinursery-observations-updated-batch-ids-trays.csv",
+  "source_sha256": "b8ba44789024d6e153217146a8f9ab24a620eaa8434c2382801c6792442fd480",
+  "prepared_file": "agrinursery-observations-updated-batch-ids-trays-count-training.csv",
+  "prepared_sha256": "d172b6c95b92ef3d510558eb7aa66a16c825aad8b92902f89e5a9441e7bd10f8",
+  "source_rows": 2000,
+  "training_rows": 1200,
+  "excluded_source_rows": 800,
+  "rows_per_crop": {
+    "Eggplant": 300,
+    "Lettuce": 300,
+    "Petchay": 300,
+    "Tomato": 300
+  },
+  "batch_groups": 200,
+  "batches_per_crop": {
+    "Eggplant": 50,
+    "Lettuce": 50,
+    "Petchay": 50,
+    "Tomato": 50
+  },
+  "unique_seed_ids": 1200,
+  "feature_columns": [
+    "elapsed_days_from_dates",
+    "temperature",
+    "air_humidity",
+    "soil_moisture",
+    "seed_type",
+    "variety",
+    "tray"
+  ],
+  "numeric_features": [
+    "elapsed_days_from_dates",
+    "temperature",
+    "air_humidity",
+    "soil_moisture"
+  ],
+  "categorical_features": [
+    "seed_type",
+    "variety",
+    "tray"
+  ],
+  "categorical_training_values": {
+    "seed_type": [
+      "eggplant",
+      "lettuce",
+      "petchay",
+      "tomato"
+    ],
+    "variety": [
+      "green leaf lettuce",
+      "long purple eggplant",
+      "native petchay",
+      "roma vf"
+    ],
+    "tray": [
+      "A1",
+      "A2",
+      "A3"
+    ]
+  },
+  "target": "germinated_by_observation_target",
+  "target_definition": "germination_date <= observation_date, recalculated from parsed dates",
+  "target_source_disagreements_corrected": 200,
+  "count_labels_corrected_for_pre_germination_rows": 200,
+  "target_counts": {
+    "0": 1000,
+    "1": 200
+  },
+  "target_counts_per_crop": {
+    "Eggplant": {
+      "0": 300
+    },
+    "Lettuce": {
+      "0": 300
+    },
+    "Petchay": {
+      "0": 200,
+      "1": 100
+    },
+    "Tomato": {
+      "0": 200,
+      "1": 100
+    }
+  },
+  "metrics": {
+    "grouped_cross_validation": {
+      "folds": 5,
+      "grouping": "batch_id; all rows for a batch stay in one fold",
+      "mean": {
+        "accuracy": 0.85,
+        "balanced_accuracy": 0.7807573761760472,
+        "precision": 0.5464339487135224,
+        "recall": 0.6751457202744997,
+        "f1": 0.5981804154320507,
+        "roc_auc": 0.9003277200216054
+      },
+      "per_fold": [
+        {
+          "accuracy": 0.8333333333333334,
+          "balanced_accuracy": 0.7941636268890047,
+          "precision": 0.4827586206896552,
+          "recall": 0.7368421052631579,
+          "f1": 0.5833333333333334,
+          "roc_auc": 0.88470557582074
+        },
+        {
+          "accuracy": 0.8541666666666666,
+          "balanced_accuracy": 0.7744919228764982,
+          "precision": 0.5319148936170213,
+          "recall": 0.6578947368421053,
+          "f1": 0.5882352941176471,
+          "roc_auc": 0.8938249088066702
+        },
+        {
+          "accuracy": 0.8458333333333333,
+          "balanced_accuracy": 0.7802240750390829,
+          "precision": 0.5098039215686274,
+          "recall": 0.6842105263157895,
+          "f1": 0.5842696629213483,
+          "roc_auc": 0.9111516414799374
+        },
+        {
+          "accuracy": 0.8541666666666666,
+          "balanced_accuracy": 0.7403263146290375,
+          "precision": 0.65,
+          "recall": 0.5531914893617021,
+          "f1": 0.5977011494252874,
+          "roc_auc": 0.9026568184323669
+        },
+        {
+          "accuracy": 0.8625,
+          "balanced_accuracy": 0.8145809414466131,
+          "precision": 0.5576923076923077,
+          "recall": 0.7435897435897436,
+          "f1": 0.6373626373626373,
+          "roc_auc": 0.9092996555683123
+        }
+      ]
+    }
+  },
+  "training_data_provenance": "user-provided updated batch/tray CSV; prepared subset explicitly marked SYNTHETIC_SIMULATED_NOT_REAL",
+  "production_eligible": false,
+  "real_world_validated": false,
+  "data_quality_warnings": [
+    "The model-ready subset contains 1,200 synthetic rows in 200 batch groups; the 800 BATCH02 rows were excluded because their seed IDs and planting histories are inconsistent.",
+    "The supplied REAL_SENSOR_AND_OBSERVATION_DATA status was not trusted; prepared rows are explicitly labeled SYNTHETIC_SIMULATED_NOT_REAL.",
+    "The source germinated_by_observation_target disagreed with date-derived labels in 200 selected rows; dates are the label source.",
+    "200 positive germinated-count labels conflicted with later germination dates; corrected to zero in the prepared copy.",
+    "Metrics are batch-grouped but remain exploratory and do not establish real nursery performance."
+  ],
+  "scikit_learn_version": "1.9.1"
+}

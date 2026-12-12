@@ -1,0 +1,123 @@
+﻿{
+  "model_version": "agrinursery-germinated-count-rf-v2-updated-batches",
+  "trained_at_utc": "2026-12-10T10:03:06+00:00",
+  "artifact": "random_forest_germinated_count_updated_batches.joblib",
+  "artifact_sha256": "310e6a34b5caaaf92c834300e132424b5f66312861fa0f2e86b2297edf358905",
+  "source_file": "agrinursery-observations-updated-batch-ids-trays.csv",
+  "source_sha256": "b8ba44789024d6e153217146a8f9ab24a620eaa8434c2382801c6792442fd480",
+  "prepared_file": "agrinursery-observations-updated-batch-ids-trays-count-training.csv",
+  "prepared_sha256": "d172b6c95b92ef3d510558eb7aa66a16c825aad8b92902f89e5a9441e7bd10f8",
+  "source_rows": 2000,
+  "training_rows": 1200,
+  "excluded_source_rows": 800,
+  "excluded_batch_ids": [
+    "BATCH02-01",
+    "BATCH02-02",
+    "BATCH02-03",
+    "BATCH02-04"
+  ],
+  "rows_per_crop": {
+    "Eggplant": 300,
+    "Lettuce": 300,
+    "Petchay": 300,
+    "Tomato": 300
+  },
+  "batch_groups": 200,
+  "batches_per_crop": {
+    "Eggplant": 50,
+    "Lettuce": 50,
+    "Petchay": 50,
+    "Tomato": 50
+  },
+  "unique_seed_ids": 1200,
+  "tray_values": [
+    "A1",
+    "A2",
+    "A3"
+  ],
+  "feature_columns": [
+    "elapsed_days_from_dates",
+    "temperature",
+    "air_humidity",
+    "soil_moisture",
+    "seed_type",
+    "variety",
+    "tray"
+  ],
+  "numeric_features": [
+    "elapsed_days_from_dates",
+    "temperature",
+    "air_humidity",
+    "soil_moisture"
+  ],
+  "categorical_features": [
+    "seed_type",
+    "variety",
+    "tray"
+  ],
+  "target": "germinated_count_target",
+  "target_meaning": "Supplied germinated_count_target, corrected to zero when germination_date is after observation_date; original labels are retained in source columns.",
+  "target_min": 0,
+  "target_max": 10,
+  "target_has_zero_examples": true,
+  "zero_count_training_rows": 1000,
+  "count_labels_corrected_for_pre_germination_rows": 200,
+  "source_has_seeds_planted_denominator": false,
+  "metrics": {
+    "batch_group_holdout": {
+      "mae_count": 1.0495515535757227,
+      "rmse_count": 2.035869269337275,
+      "r2": -0.03376802664552203
+    },
+    "grouped_cross_validation": {
+      "folds": 5,
+      "grouping": "batch_id (folds retain all six rows from each batch together)",
+      "mean_mae_count": 1.1403693610692394,
+      "mean_rmse_count": 2.1615860646064173,
+      "mean_r2": 0.11463046480705277,
+      "per_fold": [
+        {
+          "mae_count": 1.2143005401332656,
+          "rmse_count": 2.2132566519510943,
+          "r2": 0.16439452110212438
+        },
+        {
+          "mae_count": 1.0850177655296778,
+          "rmse_count": 2.221071397638096,
+          "r2": 0.12605829672448376
+        },
+        {
+          "mae_count": 1.0936929014428416,
+          "rmse_count": 2.1128709495650457,
+          "r2": 0.15046952527350066
+        },
+        {
+          "mae_count": 1.0987631130745292,
+          "rmse_count": 2.0660039546341804,
+          "r2": 0.14116956724051488
+        },
+        {
+          "mae_count": 1.2100724851658826,
+          "rmse_count": 2.19472736924367,
+          "r2": -0.008939586305359848
+        }
+      ]
+    }
+  },
+  "training_data_provenance": "user-provided updated batch/tray CSV; model subset explicitly marked SYNTHETIC_SIMULATED_NOT_REAL",
+  "production_eligible": false,
+  "real_world_validated": false,
+  "data_quality_warnings": [
+    "This model is trained on 1,200 synthetic rows in 200 updated batch groups (50 per crop), with tray included as a feature.",
+    "The 800 BATCH02 rows were excluded because each crop repeats one seed_id across many planting histories; they are retained unchanged in the source CSV.",
+    "The source labels every row as real, but the model-ready subset is explicitly marked SYNTHETIC_SIMULATED_NOT_REAL because the source provenance is not independently established.",
+    "The by-observation status target in the prepared dataset is recalculated from germination_date <= observation_date; the supplied target column is not trusted.",
+    "200 positive count labels conflicted with later germination dates; corrected to zero in the prepared copy while source labels remain preserved.",
+    "The source has no seeds_planted denominator, so percentage must use the registered batch size at inference.",
+    "0 selected rows disagreed with date-derived elapsed days; corrected values are used in the prepared copy.",
+    "The source dates for timing span implausibly long durations; this count model must not be used as evidence that the timing model is validated.",
+    "Metrics use batch-grouped holdout and cross-validation, but remain exploratory because the underlying rows are synthetic/curated."
+  ],
+  "scikit_learn_version": "1.9.1",
+  "denominator_note": "The source file has no seeds_planted field."
+}

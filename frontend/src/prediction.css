@@ -1,0 +1,42 @@
+.prediction-evidence {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin: 14px 0;
+}
+
+.prediction-evidence > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fafbf9;
+}
+
+.prediction-evidence strong {
+  color: #647367;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.prediction-evidence span {
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.hash-value {
+  max-width: 360px;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 10px;
+}
+
+@media (max-width: 640px) {
+  .prediction-evidence {
+    grid-template-columns: 1fr;
+  }
+}

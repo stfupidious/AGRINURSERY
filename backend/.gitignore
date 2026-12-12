@@ -1,0 +1,11 @@
+.env
+data/*.db
+data/backups/*.db
+models/*.pkl
+models/*.joblib
+models/*.joblib.metadata.json
+models/*.tmp
+reports/model_evaluation.*
+__pycache__/
+*.py[cod]
+.venv/

@@ -1,0 +1,17 @@
+{
+  "validation": "GroupKFold, group=batch_id; four groups, one per crop",
+  "regression": {
+    "mae_days": 2.061699185883561,
+    "rmse_days": 4.212450094539996,
+    "r2": 0.9591831023256647
+  },
+  "classification": {
+    "accuracy": 0.84,
+    "balanced_accuracy": 0.8417874396135265,
+    "precision": 0.8762376237623762,
+    "recall": 0.8194444444444444,
+    "f1": 0.84688995215311,
+    "roc_auc": 0.9278318739935588
+  },
+  "caution": "Preliminary batch-held-out results only; four batches are insufficient for a reliable generalization claim."
+}

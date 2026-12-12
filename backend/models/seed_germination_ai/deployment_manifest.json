@@ -1,0 +1,47 @@
+{
+  "model_version": "1.0.0",
+  "source_dataset": "agrinursery-observations.csv",
+  "source_dataset_sha256": "8153962ba92011717cb24e87efbf3d7cb6521a44b36214c7e1540b87f53a8ac4",
+  "training_rows": 800,
+  "batch_groups": 4,
+  "batches_per_crop": {
+    "Eggplant": 1,
+    "Lettuce": 1,
+    "Petchay": 1,
+    "Tomato": 1
+  },
+  "feature_columns": [
+    "elapsed_days_from_dates",
+    "temperature",
+    "air_humidity",
+    "soil_moisture",
+    "seed_type",
+    "variety"
+  ],
+  "categorical_training_values": {
+    "seed_type": [
+      "Eggplant",
+      "Lettuce",
+      "Petchay",
+      "Tomato"
+    ],
+    "variety": [
+      "Green Leaf Lettuce",
+      "Long Purple Eggplant",
+      "Native Pechay",
+      "Roma VF"
+    ]
+  },
+  "artifact_sha256": {
+    "random_forest_days_to_germination.joblib": "20bf9c2582f5ea162420269a8efe6847b261072cde0de8a1e29c4c25d5f50eec",
+    "random_forest_germination_status.joblib": "c533474094937ae0aca0367549569e963cadced54807f9bb669ec9cd3e148078",
+    "model_metadata.json": "83e8b274bf9f67f4150fbfaa98f55778fa6c29c558757960edc123215f801d2d",
+    "validation_metrics.json": "6d7f6c357e7095a89a002830c87e7b70c11f4d1030c0f94b3b83c64370944687"
+  },
+  "rows_per_crop": {
+    "Eggplant": 200,
+    "Lettuce": 200,
+    "Petchay": 200,
+    "Tomato": 200
+  }
+}

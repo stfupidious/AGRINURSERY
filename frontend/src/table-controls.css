@@ -1,0 +1,3 @@
+.table-select{min-height:30px;border:1px solid #e4e9e2;border-radius:7px;background:#fff;color:#5c6f60;padding:4px 7px;font-size:8px}.table-select:focus{outline:2px solid #a9c1a6;outline-offset:1px}.table-select:disabled{opacity:.6}
+.warning-strip{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border:1px solid #eedab8;border-radius:9px;background:#fff9ed;color:#8d6936;font-size:10px;line-height:1.5}.warning-strip svg{flex:0 0 auto;margin-top:1px}
+.table-actions{display:flex;align-items:center;gap:6px;min-width:170px}

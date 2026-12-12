@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/api.ts","./src/environment.ts","./src/hooks.ts","./src/main.tsx","./src/types.ts","./src/views.tsx","./src/vite-env.d.ts","./src/components/aicropestimationdashboard.tsx","./src/components/nurseryscene.tsx","./src/components/planthistorycharts.tsx","./src/components/ui.tsx"],"version":"5.7.2"}
